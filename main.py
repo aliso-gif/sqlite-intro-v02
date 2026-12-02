@@ -40,4 +40,43 @@ if count == 0:
     )
     con.commit()
 
+# ---------- Шаг 3. Все записи ----------
+print("Все записи:")
+rows = con.execute(
+    "SELECT * FROM equipment ORDER BY id"
+).fetchall()
+for row in rows:
+    print(row)
+
+# ---------- Шаг 4. Выбранная категория ----------
+chosen_category = "Футбол"
+print()
+print(f"Выбранная категория ({chosen_category}):")
+rows = con.execute(
+    "SELECT * FROM equipment WHERE category = ?",
+    (chosen_category,)
+).fetchall()
+for row in rows:
+    print(row)
+
+# ---------- Шаг 5. Числовой фильтр: value > 5 ----------
+limit = 5
+print()
+print(f"Фильтр (количество больше {limit}):")
+rows = con.execute(
+    "SELECT * FROM equipment WHERE value > ?",
+    (limit,)
+).fetchall()
+for row in rows:
+    print(row)
+
+# ---------- Шаг 6. Сортировка по value по убыванию ----------
+print()
+print("Сортировка (по количеству, по убыванию):")
+rows = con.execute(
+    "SELECT * FROM equipment ORDER BY value DESC, id ASC"
+).fetchall()
+for row in rows:
+    print(row)
+
 con.close()
