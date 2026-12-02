@@ -79,4 +79,37 @@ rows = con.execute(
 for row in rows:
     print(row)
 
+# ---------- Шаг 7. Изменение значения ----------
+# Докупили одни ворота: было 2, стало 3
+# (для разового изменения; после первого запуска можно закомментировать)
+record_id = 2
+new_value = 3
+
+con.execute(
+    "UPDATE equipment SET value = ? WHERE id = ?",
+    (new_value, record_id)
+)
+con.commit()
+
+print()
+print("После изменения:")
+print(con.execute(
+    "SELECT * FROM equipment WHERE id = ?",
+    (record_id,)
+).fetchone())
+
+# ---------- Шаг 8. Удаление записи ----------
+# Баскетбольное кольцо списано
+record_id = 7
+con.execute(
+    "DELETE FROM equipment WHERE id = ?",
+    (record_id,)
+)
+con.commit()
+
+print()
+print("После удаления:")
+for row in con.execute("SELECT * FROM equipment ORDER BY id"):
+    print(row)
+
 con.close()
